@@ -101,9 +101,17 @@ function drawHeron(ctx, x, y, s) {
     ctx.lineTo(x + dx * s, y + 34 * s);
     ctx.stroke();
   }
-  // Wing
-  ellipse(ctx, x - 6 * s, y, 26 * s, 15 * s, -0.35, "#118ab2");
-  ellipse(ctx, x - 10 * s, y - 2 * s, 17 * s, 9 * s, -0.35, "#4cc9f0");
+  // Body and wing: white body, blue wing, tail feathers behind
+  ctx.beginPath();
+  ctx.moveTo(x - 18 * s, y - 2 * s);
+  ctx.lineTo(x - 44 * s, y - 16 * s);
+  ctx.lineTo(x - 40 * s, y + 4 * s);
+  ctx.closePath();
+  ctx.fillStyle = "#073b4c";
+  ctx.fill();
+  ellipse(ctx, x - 2 * s, y, 27 * s, 16 * s, -0.25, "#e8fbff");
+  ellipse(ctx, x - 8 * s, y - 3 * s, 18 * s, 10 * s, -0.4, "#118ab2");
+  ellipse(ctx, x - 12 * s, y - 5 * s, 11 * s, 6 * s, -0.4, "#4cc9f0");
   // S-neck and spear beak
   ctx.strokeStyle = "#e8fbff";
   ctx.lineWidth = 9 * s;
