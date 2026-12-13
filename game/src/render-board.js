@@ -189,7 +189,7 @@ export function drawBoard(ctx, state, view, now) {
   if (view.moveTiles) {
     for (const tile of view.moveTiles.values()) {
       if (tile.cost === 0) continue;
-      overlayTile(ctx, tile.x, tile.y, "rgba(53,224,255,.42)", "rgba(255,255,255,.9)");
+      overlayTile(ctx, tile.x, tile.y, "rgba(53,224,255,.30)", "rgba(255,255,255,.95)");
       ctx.fillStyle = "#073b4c";
       ctx.beginPath();
       ctx.arc(tile.x * TILE + TILE / 2, tile.y * TILE + TILE / 2, 7, 0, Math.PI * 2);
@@ -198,12 +198,12 @@ export function drawBoard(ctx, state, view, now) {
   }
   if (view.attackTiles) {
     for (const tile of view.attackTiles) {
-      overlayTile(ctx, tile.x, tile.y, "rgba(255,45,85,.34)", "rgba(255,93,126,.95)");
+      overlayTile(ctx, tile.x, tile.y, "rgba(255,45,85,.15)", "rgba(255,45,85,.9)");
     }
   }
   if (view.abilityTiles) {
     for (const tile of view.abilityTiles) {
-      overlayTile(ctx, tile.x, tile.y, "rgba(155,93,229,.36)", "rgba(216,180,254,.95)");
+      overlayTile(ctx, tile.x, tile.y, "rgba(155,93,229,.20)", "rgba(216,180,254,.95)");
     }
   }
   if (view.path && view.path.length > 1) {
