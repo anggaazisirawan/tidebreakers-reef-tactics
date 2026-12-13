@@ -392,7 +392,7 @@ const pose = params.get("shot");
 if (pose) {
   const result = applyShotPose(state, pose);
   if (result && result.previewTarget) shotPreviewTarget = result.previewTarget;
-  if (result && result.banner === "win") checkEnd();
+  if (result && result.banner === "win") { state.over = null; checkEnd(); }
 } else {
   addLog(state, "Raiders are circling the nests. Cyan tiles move, coral tiles strike.");
   addLog(state, "Stand on a nest to rescue its eggs.");
