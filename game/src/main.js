@@ -378,6 +378,11 @@ window.addEventListener("keydown", (event) => {
       refresh();
     }
     return;
+  } else if (event.key.toLowerCase() === "d") {
+    state.showDanger = !state.showDanger;
+    showToast(state.showDanger ? "Danger tiles shown — red is in enemy range" : "Danger tiles hidden");
+    refresh();
+    return;
   } else if (event.key.toLowerCase() === "e") { endTurn(); return; }
   else if (event.key === "Escape") { state.mode = "move"; refresh(); return; }
   else return;
@@ -401,7 +406,7 @@ refresh();
 
 function frame(now) {
   const view = currentView();
-  if (params.get("danger") === "1") view.danger = dangerTiles();
+  if (state.showDanger || params.get("danger") === "1") view.danger = dangerTiles();
   drawBoard(ctx, state, view, now);
   requestAnimationFrame(frame);
 }
